@@ -1,0 +1,64 @@
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  width: min(calc(1200px - 40px), 100%);
+  margin-inline: auto;
+}
+
+/* ------------------- */
+/* START               */
+/* ------------------- */
+nav {
+  margin-top: 20px;
+  anchor-name: --position;
+}
+
+nav::after {
+  content: "";
+  position-anchor: --position;
+  position: absolute;
+  z-index: -1;
+  top: anchor(top);
+  right: anchor(right);
+  bottom: anchor(bottom);
+  left: anchor(left);
+  background: hotpink;
+  border-radius: 10px;
+  transition: cubic-bezier(0.66, 0, 0.437, 1.002) 500ms;
+  /* https://easingwizard.com/ */
+}
+
+nav ul li:is(:hover, :focus-visible) {
+  anchor-name: --position;
+}
+/* ------------------- */
+/* END                 */
+/* ------------------- */
+
+ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  list-style: none;
+}
+
+li {
+  flex: 1;
+  padding: 5px 20px;
+}
+
+a {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 20px;
+  text-decoration: none;
+  color: #000;
+}
